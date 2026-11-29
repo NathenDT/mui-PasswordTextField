@@ -1,47 +1,70 @@
-# MUI-PasswordTextField
+# mui-passwordtextfield
 
-> A package that enhances the MUI Text Field by adding a visibility button allowing users to have the values in a password text field visible or invisible.
+A password field built on the MUI Text Field. It adds a button that shows or hides the value.
+
+Requires React 17, 18, or 19 and Material UI 9.
 
 ## Installation
 
 ```bash
-npm install mui-passwordtextfield
+npm install mui-passwordtextfield @mui/material @mui/icons-material @emotion/react @emotion/styled
 ```
 
-or
-
-```bash
-yarn add mui-passwordtextfield
-```
+`react` and `react-dom` must already be installed. Those packages, plus Material UI and Emotion, are peer dependencies so the field uses the same copies as the rest of the app.
 
 ## Usage
 
-```js
-import PasswordTextField from 'mui-passwordtextfield';
+```jsx
+import PasswordTextField from 'mui-passwordtextfield'
 
 const App = () => {
-  return <PasswordTextField />;
-};
+  return (
+    <PasswordTextField
+      label="Password"
+      withToggleVisibility={<span>hint</span>}
+      slotProps={{
+        input: {
+          endAdornment: <span>units</span>,
+        },
+      }}
+    />
+  )
+}
 
-export default App;
+export default App
 ```
+
+The component sets the input type to `password` or `text`. Other [Text Field](https://mui.com/material-ui/api/text-field/) props are passed through. Content passed as `slotProps.input.endAdornment` stays in the field and is rendered before the visibility button.
 
 ## API
 
-### `PasswordTextField` Element
+### PasswordTextField
 
-| **Name**        | **Type**        | **Description**                                                                 |
-| --------------- | --------------- | ------------------------------------------------------------------------------- |
-| iconButtonProps | IconButtonProps | Uses MUI Icon Button Props [here](https://mui.com/material-ui/api/icon-button/) |
-| InputProps      | InputProps      | To change the properties of the input                                           |
+| Name | Type | Description |
+| --- | --- | --- |
+| iconButtonProps | [IconButton props](https://mui.com/material-ui/api/icon-button/) | Props forwarded to the visibility toggle button. |
+| withToggleVisibility | React node | Content rendered immediately before the visibility toggle. |
+| slotProps | [Text Field slot props](https://mui.com/material-ui/api/text-field/) | Props for the slots inside the text field, including `input`. |
+| …TextField props | Text Field props | Every other Text Field prop except `type`, which this component controls. |
 
-### InputProps
+## Upgrading from 1.x
 
-| **Name**             | **Type**         | **Description**                                                          |
-| -------------------- | ---------------- | ------------------------------------------------------------------------ |
-| withToggleVisibility | React Elemet     | Appears on the left of the Toggle Visibility Button                      |
-| -Continue-           | MUI's InputProps | Uses MUI Input Props [here](https://mui.com/material-ui/api/text-field/) |
+Version 2 targets Material UI 9. `InputProps` was removed from Text Field in that release.
+
+- Move input props from `InputProps` to `slotProps.input`.
+- Move `InputProps.withToggleVisibility` to the `withToggleVisibility` prop.
+
+## Development
+
+```bash
+yarn
+yarn test
+yarn build
+yarn example
+```
+
+`yarn example` starts a Vite playground that renders the source component.
 
 ## License
 
-The files included in this repository are licensed under the MIT license.
+MIT
